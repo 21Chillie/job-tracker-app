@@ -22,8 +22,7 @@ export function ButtonSubmit({
           size={size}
           type="submit"
           className={className}
-          isDisabled={isSubmitting || !canSubmit}
-        >
+          isDisabled={isSubmitting || !canSubmit}>
           {isSubmitting ? (
             <>
               {loadingLabel}
@@ -51,8 +50,7 @@ export function ButtonReset({
       className={className}
       variant={variant}
       size={size}
-      onClick={() => form.reset()}
-    >
+      onClick={() => form.reset()}>
       {children}
     </Button>
   );
