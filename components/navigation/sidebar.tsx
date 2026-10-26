@@ -23,15 +23,13 @@ export default function Sidebar({ children, side }: Props) {
         ariaLabel="Solace workspace"
         collapsible="icon"
         className="min-h-0 md:relative md:w-full md:max-w-56"
-        panelClassName="h-svh border-r-0 border-l-0 bg-transparent"
-      >
+        panelClassName="h-svh border-r-0 border-l-0 bg-transparent">
         <SidebarHeader className="md:fixed md:top-0 md:w-full md:max-w-56" />
         <SidebarMenu className="md:fixed md:top-16 md:w-full md:max-w-56" />
         <Suspense
           fallback={
-            <SidebarFooterSkeleton className="md:fixed md:bottom-0 md:max-w-56 w-full" />
-          }
-        >
+            <SidebarFooterSkeleton className="w-full md:fixed md:bottom-0 md:max-w-56" />
+          }>
           <SidebarFooter className="md:fixed md:bottom-0 md:max-w-56" />
         </Suspense>
 
