@@ -44,7 +44,9 @@ export default function DatePickerField({
       <FieldLabel htmlFor={name}>
         {" "}
         {label && (
-          <FieldLabel className="text-xs" htmlFor={name}>
+          <FieldLabel
+            className="text-xs"
+            htmlFor={name}>
             {label} {required && <span className="text-destructive">*</span>}
           </FieldLabel>
         )}
@@ -54,8 +56,7 @@ export default function DatePickerField({
         <Button
           name={name}
           id="date-picker-simple"
-          className="border-input bg-input/30 hover:bg-input/50 text-foreground justify-start border font-normal transition-colors"
-        >
+          className="justify-start border border-input bg-input/30 font-normal text-foreground transition-colors hover:bg-input/50">
           <CalendarIcon className="text-muted-foreground" />
           {state.value ? (
             state.value.toLocaleDateString(undefined, { dateStyle: "long" })
@@ -67,7 +68,9 @@ export default function DatePickerField({
             <span className="text-muted-foreground">Pick a date</span>
           )}
         </Button>
-        <Popover className="w-auto p-0" placement="bottom start">
+        <Popover
+          className="w-auto p-0"
+          placement="bottom start">
           <Calendar
             value={visibleDate}
             onChange={(e) =>
