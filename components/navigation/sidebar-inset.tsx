@@ -17,28 +17,36 @@ export async function SidebarInset({ children, side = "left" }: Props) {
   return (
     <AnimatedSidebarInset
       className={cn(
-        "bg-background mx-0 my-2.5 min-h-0 rounded-xl border shadow-md",
-        side === "left" ? "mr-2.5 max-md:ml-2.5" : "ml-2.5 max-md:mr-2.5",
-      )}
-    >
-      <header className="border-border flex h-16 shrink-0 items-center border-b px-3 sm:px-6">
+        "mx-0 my-2.5 min-h-0 rounded-xl border bg-background shadow-md",
+        side === "left" ? "mr-2.5 max-md:ml-2.5" : "ml-2.5 max-md:mr-2.5"
+      )}>
+      <header className="flex h-16 shrink-0 items-center border-b border-border px-3 sm:px-6">
         <div className="flex w-full items-center justify-between">
           <div className="flex items-center gap-3">
             <Activity mode={side === "left" ? "visible" : "hidden"}>
-              <AnimatedSidebarTrigger className="text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
-                <PanelLeft aria-hidden="true" className="size-4" />
+              <AnimatedSidebarTrigger className="text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+                <PanelLeft
+                  aria-hidden="true"
+                  className="size-4"
+                />
               </AnimatedSidebarTrigger>
             </Activity>
             <Activity mode={side === "right" ? "visible" : "hidden"}>
-              <BtnThemeToggle size="icon-sm" variant="ghost" />
+              <BtnThemeToggle
+                size="icon-sm"
+                variant="ghost"
+              />
             </Activity>
-            <div className="bg-border h-5 w-px" />
-            <p className="text-foreground text-sm font-medium">Dashboard</p>
+            <div className="h-5 w-px bg-border" />
+            <p className="text-sm font-medium text-foreground">Dashboard</p>
           </div>
 
           <Activity mode={side === "right" ? "visible" : "hidden"}>
-            <AnimatedSidebarTrigger className="text-muted-foreground hover:bg-muted hover:text-foreground transition-colors">
-              <PanelLeft aria-hidden="true" className="size-4" />
+            <AnimatedSidebarTrigger className="text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
+              <PanelLeft
+                aria-hidden="true"
+                className="size-4"
+              />
             </AnimatedSidebarTrigger>
           </Activity>
         </div>
@@ -49,18 +57,17 @@ export async function SidebarInset({ children, side = "left" }: Props) {
 
         <div className="flex items-end justify-between pt-4">
           <div>
-            <p className="text-muted-foreground text-[10px] tracking-[0.16em] uppercase">
+            <p className="text-[10px] tracking-[0.16em] text-muted-foreground uppercase">
               Build by{" "}
               <Link
                 target="_blank"
                 className="text-foreground hover:underline"
-                href={"https://github.com/21Chillie"}
-              >
+                href={"https://github.com/21Chillie"}>
                 Chillie
               </Link>
             </p>
           </div>
-          <p className="text-muted-foreground hidden text-xs sm:block">
+          <p className="hidden text-xs text-muted-foreground sm:block">
             Press ⌘B to toggle
           </p>
         </div>
