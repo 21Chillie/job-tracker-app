@@ -45,3 +45,5 @@ next-env.d.ts
 /prisma/migrations
 /components/test/*
 /.agents/*
+.zed
+.vite-hooks
