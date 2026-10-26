@@ -17,7 +17,6 @@ import { useState } from "react";
 import { destinations } from "@/components/navigation/sidebar-menu-link";
 import { cn } from "@/lib/utils";
 
-
 type Props = {
   className?: string;
 };
@@ -46,14 +45,13 @@ export default function SidebarMenu({ className }: Props) {
                   onSelect={() => {
                     if (children) {
                       setOpenSection((current) =>
-                        current === label ? null : label,
+                        current === label ? null : label
                       );
                       return;
                     }
                     setActive(href);
                     router.push(href);
-                  }}
-                >
+                  }}>
                   {label}
                 </AnimatedSidebarMenuButton>
                 {children ? (
@@ -65,8 +63,7 @@ export default function SidebarMenu({ className }: Props) {
                           onSelect={() => {
                             setActive(href);
                             router.push(href);
-                          }}
-                        >
+                          }}>
                           {label}
                         </AnimatedSidebarMenuSubButton>
                       </AnimatedSidebarMenuSubItem>
