@@ -62,8 +62,7 @@ export default function SignUpForm() {
           <form.ButtonSubmit
             size="lg"
             className="mt-6 mb-2"
-            loadingLabel="Please wait trying to sign up"
-          >
+            loadingLabel="Please wait trying to sign up">
             Sign up with email
           </form.ButtonSubmit>
         </form.AppForm>
