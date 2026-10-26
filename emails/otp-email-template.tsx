@@ -13,6 +13,8 @@ import {
   Text,
 } from "react-email";
 
+const copyrightYear = new Date().getFullYear();
+
 export type OTPEmailProps = {
   otp?: string;
   appName?: string;
@@ -20,7 +22,7 @@ export type OTPEmailProps = {
 };
 
 export default function OTPEmailTemplate({
-  type = "email-verification",
+  type,
   otp = "123456",
   appName = "Job Tracker App",
 }: OTPEmailProps) {
@@ -35,27 +37,27 @@ export default function OTPEmailTemplate({
         <Body className="bg-gray-50 font-sans">
           <Container className="mx-auto max-w-md px-4 py-8">
             {/* Header */}
-            <Section className="text-center mb-8">
+            <Section className="mb-8 text-center">
               <Heading className="text-2xl font-bold text-gray-900">
                 {appName}
               </Heading>
             </Section>
 
             {/* Main Card */}
-            <Section className="bg-white rounded-lg border border-gray-200 p-8">
-              <Heading className="text-xl font-semibold text-gray-900 mb-4">
+            <Section className="rounded-lg border border-gray-200 bg-white p-8">
+              <Heading className="mb-4 text-xl font-semibold text-gray-900">
                 {subjectMap[type]}
               </Heading>
 
-              <Text className="text-gray-600 mb-6">
+              <Text className="mb-6 text-gray-600">
                 Use the following code to{" "}
                 <span className="lowercase">{subjectMap[type]}</span>. This code
                 will expire in 10 minutes.
               </Text>
 
               {/* OTP Code */}
-              <Section className="bg-gray-50 border border-gray-200 rounded-lg py-6 px-4 text-center mb-6">
-                <Text className="text-4xl font-bold tracking-[8px] text-gray-900 m-0">
+              <Section className="mb-6 rounded-lg border border-gray-200 bg-gray-50 px-4 py-6 text-center">
+                <Text className="m-0 text-4xl font-bold tracking-[8px] text-gray-900">
                   {otp}
                 </Text>
               </Section>
@@ -67,13 +69,13 @@ export default function OTPEmailTemplate({
             </Section>
 
             {/* Footer */}
-            <Section className="text-center mt-8">
-              <Text className="text-xs text-gray-400 mb-2">
+            <Section className="mt-8 text-center">
+              <Text className="mb-2 text-xs text-gray-400">
                 You&apos;re receiving this email because you requested a
                 verification code for {appName}.
               </Text>
               <Text className="text-xs text-gray-400">
-                © {new Date().getFullYear()}{" "}
+                © {copyrightYear}{" "}
                 <Link href="https://github.com/21Chillie">Chillie</Link>. All
                 rights reserved.
               </Text>
