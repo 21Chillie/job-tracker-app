@@ -1,14 +1,14 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import { cn } from "cn"
+import { cn } from "cn";
+import * as React from "react";
 
 function Avatar({
   className,
   size = "default",
   ...props
 }: React.ComponentProps<"div"> & {
-  size?: "default" | "sm" | "lg"
+  size?: "default" | "sm" | "lg";
 }) {
   return (
     <div
@@ -20,15 +20,15 @@ function Avatar({
       )}
       {...props}
     />
-  )
+  );
 }
 
-type ImageState = "loading" | "loaded" | "error"
+type ImageState = "loading" | "loaded" | "error";
 
 function AvatarImage({ className, ...props }: React.ComponentProps<"img">) {
   const [state, setState] = React.useState<ImageState>(
     props.src ? "loading" : "error"
-  )
+  );
   return (
     <img
       data-slot="avatar-image"
@@ -42,7 +42,7 @@ function AvatarImage({ className, ...props }: React.ComponentProps<"img">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 function AvatarFallback({ className, ...props }: React.ComponentProps<"div">) {
@@ -55,7 +55,7 @@ function AvatarFallback({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
@@ -71,7 +71,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
@@ -84,7 +84,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
       )}
       {...props}
     />
-  )
+  );
 }
 
 function AvatarGroupCount({
@@ -100,14 +100,14 @@ function AvatarGroupCount({
       )}
       {...props}
     />
-  )
+  );
 }
 
 export {
   Avatar,
-  AvatarImage,
+  AvatarBadge,
   AvatarFallback,
   AvatarGroup,
   AvatarGroupCount,
-  AvatarBadge,
-}
+  AvatarImage,
+};
