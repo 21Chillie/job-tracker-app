@@ -6,7 +6,7 @@ export default function LandingLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-background flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col bg-background">
       <div className="p- mx-auto flex w-full max-w-[1600px] flex-1 flex-col">
         <header className="px-6 pt-6">
           <Navbar />
