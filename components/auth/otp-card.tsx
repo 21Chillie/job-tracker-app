@@ -38,8 +38,11 @@ export default function OTPCard({
         <OTPInputCode email={email} />
       </CardContent>
 
-      <CardFooter className="bg-accent grid place-items-center border-t pb-6">
-        <OTPResend className="items-center" email={email} />
+      <CardFooter className="grid place-items-center border-t bg-accent pb-6">
+        <OTPResend
+          className="items-center"
+          email={email}
+        />
       </CardFooter>
     </Card>
   );
