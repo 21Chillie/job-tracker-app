@@ -59,7 +59,7 @@ const cellVariants = cva(
         true: "text-muted-foreground aria-selected:text-muted-foreground",
       },
     },
-  },
+  }
 );
 
 function Calendar<
@@ -75,9 +75,9 @@ function Calendar<
     renderCell?: (
       renderProps: CalendarCellRenderProps & {
         defaultChildren: React.ReactNode;
-      },
+      }
     ) => React.ReactNode;
-  },
+  }
 ) {
   return (
     <AriaCalendar
@@ -85,10 +85,9 @@ function Calendar<
       data-slot="calendar"
       visibleDuration={{ months: props.numberOfMonths || 1 }}
       className={cn(
-        "group/calendar bg-background w-fit p-3 [--cell-radius:var(--radius-4xl)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        props.className,
-      )}
-    >
+        "group/calendar w-fit bg-background p-3 [--cell-radius:var(--radius-4xl)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        props.className
+      )}>
       <CalendarInner {...props} />
     </AriaCalendar>
   );
@@ -104,9 +103,9 @@ function RangeCalendar<T extends DateValue>(
     renderCell?: (
       renderProps: CalendarCellRenderProps & {
         defaultChildren: React.ReactNode;
-      },
+      }
     ) => React.ReactNode;
-  },
+  }
 ) {
   return (
     <AriaRangeCalendar
@@ -114,11 +113,13 @@ function RangeCalendar<T extends DateValue>(
       data-slot="calendar"
       visibleDuration={{ months: props.numberOfMonths || 1 }}
       className={cn(
-        "group/calendar bg-background w-fit p-3 [--cell-radius:var(--radius-4xl)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-        props.className,
-      )}
-    >
-      <CalendarInner {...props} isRange />
+        "group/calendar w-fit bg-background p-3 [--cell-radius:var(--radius-4xl)] [--cell-size:--spacing(8)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
+        props.className
+      )}>
+      <CalendarInner
+        {...props}
+        isRange
+      />
     </AriaRangeCalendar>
   );
 }
@@ -138,7 +139,7 @@ function CalendarInner({
   showWeekNumber?: boolean;
   headerFormat?: Intl.DateTimeFormatOptions;
   renderCell?: (
-    renderProps: CalendarCellRenderProps & { defaultChildren: React.ReactNode },
+    renderProps: CalendarCellRenderProps & { defaultChildren: React.ReactNode }
   ) => React.ReactNode;
   isRange?: boolean;
 }) {
@@ -148,20 +149,20 @@ function CalendarInner({
         <Button
           variant={buttonVariant}
           slot="previous"
-          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
-        >
+          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50">
           <ChevronLeftIcon className="size-4" />
         </Button>
         <Button
           variant={buttonVariant}
           slot="next"
-          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50"
-        >
+          className="size-(--cell-size) p-0 select-none aria-disabled:opacity-50">
           <ChevronRightIcon className="size-4" />
         </Button>
       </header>
       {Array.from({ length: numberOfMonths }, (_, i) => (
-        <div key={i} className="flex w-full flex-col gap-4">
+        <div
+          key={i}
+          className="flex w-full flex-col gap-4">
           <div className="flex h-(--cell-size) w-full items-center justify-center gap-1 px-(--cell-size)">
             {captionLayout === "dropdown" ? (
               <>
@@ -178,11 +179,10 @@ function CalendarInner({
           </div>
           <CalendarGrid
             className="w-full border-collapse"
-            offset={{ months: i }}
-          >
+            offset={{ months: i }}>
             <AriaCalendarGridHeader>
               {(day) => (
-                <CalendarHeaderCell className="text-muted-foreground rounded-(--cell-radius) text-[0.8rem] font-normal select-none">
+                <CalendarHeaderCell className="rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none">
                   {day}
                 </CalendarHeaderCell>
               )}
@@ -193,8 +193,7 @@ function CalendarInner({
                   date={date}
                   className={(renderProps) =>
                     cellVariants({ ...renderProps, showWeekNumber })
-                  }
-                >
+                  }>
                   {(renderProps) => (
                     <div
                       data-selected-single={renderProps.isSelected && !isRange}
@@ -208,9 +207,8 @@ function CalendarInner({
                       }
                       className={cn(
                         buttonVariants({ variant: "ghost", size: "icon" }),
-                        "group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground relative isolate z-10 flex aspect-square h-full w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:ring-[3px] data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-middle=true]:rounded-none data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) [&>span]:text-xs [&>span]:opacity-70",
-                      )}
-                    >
+                        "relative isolate z-10 flex aspect-square h-full w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-data-[focused=true]/day:relative group-data-[focused=true]/day:z-10 group-data-[focused=true]/day:border-ring group-data-[focused=true]/day:ring-[3px] group-data-[focused=true]/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70"
+                      )}>
                       {renderCell
                         ? renderCell(renderProps)
                         : renderProps.defaultChildren}
@@ -230,14 +228,18 @@ function MonthDropdown({ format }: { format?: Intl.DateTimeFormatOptions }) {
   return (
     <CalendarMonthPicker format={format?.month}>
       {(props) => (
-        <Select {...props} className="relative">
+        <Select
+          {...props}
+          className="relative">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="min-w-0">
             <SelectGroup>
               {props.items.map((item) => (
-                <SelectItem key={item.id} id={item.id}>
+                <SelectItem
+                  key={item.id}
+                  id={item.id}>
                   {item.formatted}
                 </SelectItem>
               ))}
@@ -253,13 +255,17 @@ function YearDropdown({ format }: { format?: Intl.DateTimeFormatOptions }) {
   return (
     <CalendarYearPicker format={format}>
       {(props) => (
-        <Select {...props} className="relative">
+        <Select
+          {...props}
+          className="relative">
           <SelectTrigger>
             <SelectValue />
           </SelectTrigger>
           <SelectContent className="min-w-0">
             {props.items.map((item) => (
-              <SelectItem key={item.id} id={item.id}>
+              <SelectItem
+                key={item.id}
+                id={item.id}>
                 {item.formatted}
               </SelectItem>
             ))}
