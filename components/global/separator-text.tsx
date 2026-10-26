@@ -11,7 +11,7 @@ export default function SeparatorText({
   return (
     <div className={cn("flex items-center gap-4", className)}>
       <Separator className="flex-1" />
-      <span className="text-muted-foreground text-sm">{children}</span>
+      <span className="text-sm text-muted-foreground">{children}</span>
       <Separator className="flex-1" />
     </div>
   );
