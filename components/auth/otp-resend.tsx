@@ -84,8 +84,7 @@ export default function OTPResend({
         onClick={handleResend}
         isDisabled={resendCooldown > 0 || limitResend >= 3 || isPending}
         size={"xs"}
-        className="bg-foreground text-background hover:bg-foreground/85"
-      >
+        className="bg-foreground text-background hover:bg-foreground/85">
         Resend code
       </Button>
     </div>
