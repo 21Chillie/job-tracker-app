@@ -1,22 +1,24 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   DialogTrigger,
   Heading,
   Popover as PopoverPrimitive,
   type DialogTriggerProps,
   type PopoverProps as PopoverPrimitiveProps,
-} from "react-aria-components"
+} from "react-aria-components";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 function PopoverTrigger({ children, ...props }: DialogTriggerProps) {
   return (
-    <DialogTrigger data-slot="popover-trigger" {...props}>
+    <DialogTrigger
+      data-slot="popover-trigger"
+      {...props}>
       {children}
     </DialogTrigger>
-  )
+  );
 }
 
 function Popover({
@@ -26,7 +28,7 @@ function Popover({
   crossOffset = 0,
   ...props
 }: Omit<PopoverPrimitiveProps, "className"> & {
-  className?: string
+  className?: string;
 }) {
   return (
     <PopoverPrimitive
@@ -40,7 +42,7 @@ function Popover({
       )}
       {...props}
     />
-  )
+  );
 }
 
 function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -50,7 +52,7 @@ function PopoverHeader({ className, ...props }: React.ComponentProps<"div">) {
       className={cn("flex flex-col gap-1 text-sm", className)}
       {...props}
     />
-  )
+  );
 }
 
 function PopoverTitle({
@@ -63,7 +65,7 @@ function PopoverTitle({
       className={cn("text-base font-medium", className)}
       {...props}
     />
-  )
+  );
 }
 
 function PopoverDescription({
@@ -76,7 +78,7 @@ function PopoverDescription({
       className={cn("text-muted-foreground", className)}
       {...props}
     />
-  )
+  );
 }
 
 export {
@@ -85,4 +87,4 @@ export {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-}
+};
