@@ -1,30 +1,30 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   Label as LabelPrimitive,
   ProgressBar as ProgressPrimitive,
   type LabelProps,
   type ProgressBarProps as ProgressPrimitiveProps,
-} from "react-aria-components"
+} from "react-aria-components";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 type ProgressContextValue = {
-  percentage?: number
-  isIndeterminate: boolean
-  valueText?: string
-}
+  percentage?: number;
+  isIndeterminate: boolean;
+  valueText?: string;
+};
 
-const ProgressContext = React.createContext<ProgressContextValue | null>(null)
+const ProgressContext = React.createContext<ProgressContextValue | null>(null);
 
 function useProgress() {
-  const context = React.useContext(ProgressContext)
+  const context = React.useContext(ProgressContext);
   if (!context) {
-    throw new Error("useProgress must be used within a Progress.")
+    throw new Error("useProgress must be used within a Progress.");
   }
 
-  return context
+  return context;
 }
 
 function ProgressContent({
@@ -33,12 +33,12 @@ function ProgressContent({
   isIndeterminate,
   valueText,
 }: ProgressContextValue & {
-  children?: React.ReactNode
+  children?: React.ReactNode;
 }) {
   const context = React.useMemo(
     () => ({ percentage, isIndeterminate, valueText }),
     [percentage, isIndeterminate, valueText]
-  )
+  );
 
   return (
     <ProgressContext value={context}>
@@ -47,7 +47,7 @@ function ProgressContent({
         <ProgressIndicator />
       </ProgressTrack>
     </ProgressContext>
-  )
+  );
 }
 
 function Progress({
@@ -55,26 +55,24 @@ function Progress({
   children,
   ...props
 }: Omit<ProgressPrimitiveProps, "children" | "className"> & {
-  children?: React.ReactNode
-  className?: string
+  children?: React.ReactNode;
+  className?: string;
 }) {
   return (
     <ProgressPrimitive
       data-slot="progress"
       className={cn("flex flex-wrap gap-3", className)}
-      {...props}
-    >
+      {...props}>
       {({ percentage, valueText, isIndeterminate }) => (
         <ProgressContent
           percentage={percentage}
           valueText={valueText}
-          isIndeterminate={isIndeterminate}
-        >
+          isIndeterminate={isIndeterminate}>
           {children}
         </ProgressContent>
       )}
     </ProgressPrimitive>
-  )
+  );
 }
 
 function ProgressTrack({ className, ...props }: React.ComponentProps<"span">) {
@@ -87,7 +85,7 @@ function ProgressTrack({ className, ...props }: React.ComponentProps<"span">) {
       data-slot="progress-track"
       {...props}
     />
-  )
+  );
 }
 
 function ProgressIndicator({
@@ -95,7 +93,7 @@ function ProgressIndicator({
   style,
   ...props
 }: React.ComponentProps<"span">) {
-  const { percentage, isIndeterminate } = useProgress()
+  const { percentage, isIndeterminate } = useProgress();
 
   return (
     <span
@@ -108,7 +106,7 @@ function ProgressIndicator({
       }}
       {...props}
     />
-  )
+  );
 }
 
 function ProgressLabel({ className, ...props }: LabelProps) {
@@ -118,7 +116,7 @@ function ProgressLabel({ className, ...props }: LabelProps) {
       data-slot="progress-label"
       {...props}
     />
-  )
+  );
 }
 
 function ProgressValue({
@@ -126,9 +124,9 @@ function ProgressValue({
   children,
   ...props
 }: Omit<React.ComponentProps<"span">, "children"> & {
-  children?: (value: string) => React.ReactNode
+  children?: (value: string) => React.ReactNode;
 }) {
-  const { valueText } = useProgress()
+  const { valueText } = useProgress();
   return (
     <span
       className={cn(
@@ -136,17 +134,16 @@ function ProgressValue({
         className
       )}
       data-slot="progress-value"
-      {...props}
-    >
+      {...props}>
       {children && valueText != null ? children(valueText) : valueText}
     </span>
-  )
+  );
 }
 
 export {
   Progress,
-  ProgressTrack,
   ProgressIndicator,
   ProgressLabel,
+  ProgressTrack,
   ProgressValue,
-}
+};
