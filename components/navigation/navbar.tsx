@@ -13,16 +13,20 @@ export default function Navbar() {
       </div>
 
       <div className="flex items-center gap-2">
-        <BtnThemeToggle variant="outline" size="icon" />
+        <BtnThemeToggle
+          variant="outline"
+          size="icon"
+        />
 
         <Suspense
           fallback={
             <Button>
               <Loader variant="spinner" /> Loading
             </Button>
-          }
-        >
-          <ButtonSignUp targetURL="/dashboard" fallbackURL="/sign-up">
+          }>
+          <ButtonSignUp
+            targetURL="/dashboard"
+            fallbackURL="/sign-up">
             Sign up
           </ButtonSignUp>
         </Suspense>
