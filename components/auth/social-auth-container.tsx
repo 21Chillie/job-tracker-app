@@ -42,9 +42,13 @@ export default function SocialAuthContainer({
         pathname={pathname}
         provider="google"
         variant="outline"
-        className="flex-1"
-      >
-        <Image src={GoogleIcon} width={16} height={16} alt="google icon" />{" "}
+        className="flex-1">
+        <Image
+          src={GoogleIcon}
+          width={16}
+          height={16}
+          alt="google icon"
+        />{" "}
         Continue with Google
       </SocialAuthButton>
 
@@ -52,8 +56,7 @@ export default function SocialAuthContainer({
         pathname={pathname}
         provider="github"
         variant="outline"
-        className="flex-1"
-      >
+        className="flex-1">
         <GithubIcon />
         Continue with Github
       </SocialAuthButton>
