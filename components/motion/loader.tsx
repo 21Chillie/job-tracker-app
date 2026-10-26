@@ -81,20 +81,43 @@ export function Loader({
       role="status"
       aria-label={label}
       className={cn(
-        "text-foreground inline-flex items-center justify-center",
-        className,
-      )}
-    >
+        "inline-flex items-center justify-center text-foreground",
+        className
+      )}>
       {variant === "spinner" && (
-        <Spinner size={size} speed={speed} reduce={reduce} />
+        <Spinner
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
-      {variant === "dots" && <Dots size={size} speed={speed} reduce={reduce} />}
-      {variant === "bars" && <Bars size={size} speed={speed} reduce={reduce} />}
+      {variant === "dots" && (
+        <Dots
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
+      )}
+      {variant === "bars" && (
+        <Bars
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
+      )}
       {variant === "dot-matrix" && (
-        <DotMatrix size={size} speed={speed} reduce={reduce} />
+        <DotMatrix
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "dither" && (
-        <Dither size={size} speed={speed} reduce={reduce} />
+        <Dither
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {ASCII_SETS[variant] && (
         <Ascii
@@ -105,25 +128,53 @@ export function Loader({
         />
       )}
       {variant === "morph" && (
-        <Morph size={size} speed={speed} reduce={reduce} />
+        <Morph
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "comet" && (
-        <Comet size={size} speed={speed} reduce={reduce} />
+        <Comet
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "scramble" && (
-        <Scramble size={size} speed={speed} reduce={reduce} />
+        <Scramble
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "metaballs" && (
-        <Metaballs size={size} speed={speed} reduce={reduce} />
+        <Metaballs
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "newton" && (
-        <Newton size={size} speed={speed} reduce={reduce} />
+        <Newton
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "helix" && (
-        <Helix size={size} speed={speed} reduce={reduce} />
+        <Helix
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       {variant === "percent" && (
-        <Percent size={size} speed={speed} reduce={reduce} />
+        <Percent
+          size={size}
+          speed={speed}
+          reduce={reduce}
+        />
       )}
       <span className="sr-only">{label}</span>
     </span>
@@ -149,8 +200,7 @@ function Spinner({ size, speed, reduce }: PartProps) {
         reduce
           ? REDUCED.transition
           : { duration: speed, ease: "linear", repeat: Infinity }
-      }
-    >
+      }>
       <circle
         cx={size / 2}
         cy={size / 2}
@@ -174,7 +224,9 @@ function Spinner({ size, speed, reduce }: PartProps) {
 function Dots({ size, speed, reduce }: PartProps) {
   const dot = size * 0.24;
   return (
-    <span className="flex items-center" style={{ gap: size * 0.14 }}>
+    <span
+      className="flex items-center"
+      style={{ gap: size * 0.14 }}>
       {[0, 1, 2].map((i) => (
         <motion.span
           key={i}
@@ -210,7 +262,7 @@ function Ascii({
     const step = ((reduce ? speed * 2.5 : speed) / frames.length) * 1000;
     const id = setInterval(
       () => setFrame((f) => (f + 1) % frames.length),
-      step,
+      step
     );
     return () => clearInterval(id);
   }, [frames.length, speed, reduce]);
@@ -218,8 +270,7 @@ function Ascii({
   return (
     <span
       className="font-mono leading-none tabular-nums"
-      style={{ fontSize: size, lineHeight: 1 }}
-    >
+      style={{ fontSize: size, lineHeight: 1 }}>
       {frames[frame % frames.length]}
     </span>
   );
@@ -282,8 +333,7 @@ function Morph({ size, speed, reduce }: PartProps) {
         reduce
           ? { duration: 1.4, ease: EASE_IN_OUT, repeat: Infinity }
           : { duration: speed * 5, ease: EASE_IN_OUT, repeat: Infinity }
-      }
-    >
+      }>
       <title>Loading</title>
       <motion.path
         fill="currentColor"
@@ -305,7 +355,9 @@ function Comet({ size, speed, reduce }: PartProps) {
   const head = size * 0.2;
   const r = size / 2 - head / 2;
   return (
-    <span className="relative" style={{ width: size, height: size }}>
+    <span
+      className="relative"
+      style={{ width: size, height: size }}>
       <motion.span
         className="absolute inset-0"
         animate={reduce ? REDUCED.animate : { rotate: 360 }}
@@ -313,8 +365,7 @@ function Comet({ size, speed, reduce }: PartProps) {
           reduce
             ? REDUCED.transition
             : { duration: speed, ease: "linear", repeat: Infinity }
-        }
-      >
+        }>
         {COMET_TRAIL.map((i) => {
           const scale = 1 - i * 0.13;
           const sz = head * scale;
@@ -367,7 +418,7 @@ function Scramble({ size, speed, reduce }: PartProps) {
         setText(s);
         tick++;
       },
-      (speed / SCRAMBLE_TARGET.length) * 1000 * 0.55,
+      (speed / SCRAMBLE_TARGET.length) * 1000 * 0.55
     );
     return () => clearInterval(id);
   }, [speed, reduce]);
@@ -375,8 +426,7 @@ function Scramble({ size, speed, reduce }: PartProps) {
   return (
     <span
       className="font-mono font-medium tracking-[0.2em] tabular-nums"
-      style={{ fontSize: size * 0.42 }}
-    >
+      style={{ fontSize: size * 0.42 }}>
       {text}
     </span>
   );
@@ -385,18 +435,28 @@ function Scramble({ size, speed, reduce }: PartProps) {
 function Metaballs({ size, speed, reduce }: PartProps) {
   const id = useId().replace(/:/g, "");
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" role="img">
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 100 100"
+      role="img">
       <title>Loading</title>
       <defs>
         <filter id={id}>
-          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b" />
+          <feGaussianBlur
+            in="SourceGraphic"
+            stdDeviation="5"
+            result="b"
+          />
           <feColorMatrix
             in="b"
             values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"
           />
         </filter>
       </defs>
-      <g filter={`url(#${id})`} fill="currentColor">
+      <g
+        filter={`url(#${id})`}
+        fill="currentColor">
         <motion.circle
           cy="50"
           r="15"
@@ -438,7 +498,9 @@ function Newton({ size, speed, reduce }: PartProps) {
   };
 
   return (
-    <span className="flex items-center justify-center" style={{ height: d }}>
+    <span
+      className="flex items-center justify-center"
+      style={{ height: d }}>
       {NEWTON_BALLS.map((i) => {
         const move = moves[i];
         return (
@@ -469,7 +531,9 @@ function Helix({ size, speed, reduce }: PartProps) {
   const dot = size * 0.14;
   const amp = size * 0.32;
   return (
-    <span className="relative" style={{ width: size, height: size }}>
+    <span
+      className="relative"
+      style={{ width: size, height: size }}>
       {Array.from({ length: rows }, (_, r) => {
         const top = (r / (rows - 1)) * (size - dot);
         const delay = (r / rows) * speed;
@@ -538,18 +602,15 @@ function Percent({ size, speed, reduce }: PartProps) {
   return (
     <span
       className="flex flex-col items-center"
-      style={{ gap: size * 0.14, width: size * 1.4 }}
-    >
+      style={{ gap: size * 0.14, width: size * 1.4 }}>
       <span
         className="font-mono font-medium tabular-nums"
-        style={{ fontSize: size * 0.42, lineHeight: 1 }}
-      >
+        style={{ fontSize: size * 0.42, lineHeight: 1 }}>
         {p}%
       </span>
       <span
         className="w-full overflow-hidden rounded-full bg-current/15"
-        style={{ height: Math.max(3, size * 0.1) }}
-      >
+        style={{ height: Math.max(3, size * 0.1) }}>
         <span
           className="block h-full rounded-full bg-current"
           style={{ width: `${p}%` }}
@@ -564,8 +625,7 @@ function Bars({ size, speed, reduce }: PartProps) {
   return (
     <span
       className="flex items-center"
-      style={{ gap: size * 0.1, height: size }}
-    >
+      style={{ gap: size * 0.1, height: size }}>
       {[0, 1, 2, 3].map((i) => (
         <motion.span
           key={i}
@@ -597,8 +657,7 @@ function DotMatrix({ size, speed, reduce }: PartProps) {
       style={{
         gap,
         gridTemplateColumns: `repeat(${n}, ${dot}px)`,
-      }}
-    >
+      }}>
       {cells.map((idx) => {
         const x = idx % n;
         const y = Math.floor(idx / n);
@@ -638,8 +697,7 @@ function Dither({ size, speed, reduce }: PartProps) {
   return (
     <span
       className="grid"
-      style={{ gap, gridTemplateColumns: `repeat(${n}, ${cell}px)` }}
-    >
+      style={{ gap, gridTemplateColumns: `repeat(${n}, ${cell}px)` }}>
       {BAYER_4.map((order, idx) => (
         <motion.span
           // biome-ignore lint/suspicious/noArrayIndexKey: fixed matrix cells, order never changes
