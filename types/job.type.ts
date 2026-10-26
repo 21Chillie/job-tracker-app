@@ -16,11 +16,11 @@ export const jobFormSchema = z.object({
 });
 
 export const PositionTypeOptions = Object.entries(PositionTypeOption).map(
-  ([label, value]) => ({ label, value }),
+  ([label, value]) => ({ label, value })
 );
 
 export const ApplicationStatusOptions = Object.entries(ApplicationStatus).map(
-  ([label, value]) => ({ label, value }),
+  ([label, value]) => ({ label, value })
 );
 
 export type JobFormSchemaType = z.infer<typeof jobFormSchema>;
