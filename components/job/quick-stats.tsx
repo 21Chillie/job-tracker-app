@@ -42,7 +42,7 @@ export default async function QuickStats() {
           <BadgeCheck className="size-4 text-emerald-500" />
           <CardDescription>
             Total Applications:{" "}
-            <span className="text-foreground font-medium">
+            <span className="font-medium text-foreground">
               {stats.data?.total ?? 0}
             </span>
           </CardDescription>
@@ -53,7 +53,9 @@ export default async function QuickStats() {
             const percentage = (count / total) * 100;
 
             return (
-              <div key={status} className="flex items-center gap-2">
+              <div
+                key={status}
+                className="flex items-center gap-2">
                 <span className="w-22 shrink-0">
                   {capitalizeString(status)}
                 </span>
