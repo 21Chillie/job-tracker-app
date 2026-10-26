@@ -14,11 +14,17 @@ export default async function VerifyEmailPage({
 
   // // Check if there is email but not verified in database
   // // Redirect to home if no email it's not exist
-  const userEmailExist = await getEmailWithVerifiedStatus({ email, emailVerified: false });
+  const userEmailExist = await getEmailWithVerifiedStatus({
+    email,
+    emailVerified: false,
+  });
   if (!userEmailExist.data) redirect("/");
 
   return (
-    <OTPCard type="email-verification" email={userEmailExist.data.email} />
+    <OTPCard
+      type="email-verification"
+      email={userEmailExist.data.email}
+    />
   );
 }
 
