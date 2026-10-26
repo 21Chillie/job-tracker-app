@@ -98,7 +98,7 @@ export async function getUserEmail(email: string) {
 }
 
 export async function checkUserId(
-  userId: string,
+  userId: string
 ): Promise<DatabaseResponse<{ id: string; email: string }>> {
   "use cache";
   cacheLife("weeks");
