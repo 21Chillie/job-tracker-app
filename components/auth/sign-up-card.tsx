@@ -32,8 +32,7 @@ export default function SignUpCard({ className }: { className?: string }) {
           <Suspense
             fallback={
               <SocialAuthContainerFallback className="flex flex-wrap gap-4 sm:gap-2" />
-            }
-          >
+            }>
             <SocialAuthContainer className="flex flex-wrap gap-4 sm:gap-2" />
           </Suspense>
 
@@ -43,13 +42,12 @@ export default function SignUpCard({ className }: { className?: string }) {
         </CardContent>
 
         <CardAction className="w-full border-t pt-6 text-center">
-          <p className="text-muted-foreground text-sm">
+          <p className="text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link
               className="text-foreground hover:underline"
               href="/sign-in"
-              prefetch={"auto"}
-            >
+              prefetch={"auto"}>
               Log in
             </Link>
           </p>
