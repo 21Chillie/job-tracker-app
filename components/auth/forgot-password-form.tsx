@@ -1,5 +1,5 @@
-"use client"
+"use client";
 
 export default function ForgotPasswordForm() {
-  return <div>Password Form</div>
+  return <div>Password Form</div>;
 }
