@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Card,
@@ -25,7 +25,7 @@ export default function ForgotPasswordEmail({ className }: Props) {
       </CardHeader>
       <CardContent></CardContent>
 
-      <CardFooter className="bg-accent grid place-items-center border-t pb-6"></CardFooter>
+      <CardFooter className="grid place-items-center border-t bg-accent pb-6"></CardFooter>
     </Card>
   );
 }
