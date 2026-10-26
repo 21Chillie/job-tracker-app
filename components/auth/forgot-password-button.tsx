@@ -11,8 +11,7 @@ export default function ForgotPassword() {
   return (
     <Link
       href={"/reset-password"}
-      className="text-muted-foreground hover:text-foreground underline transition-colors hover:cursor-pointer"
-    >
+      className="text-muted-foreground underline transition-colors hover:cursor-pointer hover:text-foreground">
       Forgot Password?
     </Link>
   );
