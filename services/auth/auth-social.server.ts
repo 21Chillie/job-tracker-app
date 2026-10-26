@@ -20,7 +20,7 @@ export async function socialSignIn({
       process.env.GOOGLE_CLIENT_SECRET) ||
     (provider === "github" &&
       process.env.GITHUB_CLIENT_ID &&
-      process.env.GITHUB_CLIENT_SECRET),
+      process.env.GITHUB_CLIENT_SECRET)
   );
 
   // If the OAuth secret is not available, redirect with an error query parameter
