@@ -9,7 +9,7 @@ export const emailSchema = z.email({ error: "Invalid email address" }).refine(
   },
   {
     error: "Disposable email addresses are not allowed.",
-  },
+  }
 );
 
 export type EmailSchemaType = z.infer<typeof emailSchema>;
