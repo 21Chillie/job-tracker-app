@@ -1,5 +1,7 @@
 "use client";
 
+import { SPRING_LAYOUT } from "@/lib/ease";
+import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
   type HTMLMotionProps,
@@ -20,11 +22,11 @@ import {
   useId,
   useState,
 } from "react";
-import { SPRING_LAYOUT } from "@/lib/ease";
-import { cn } from "@/lib/utils";
 
-export interface SharedLayoutBgProps
-  extends Omit<HTMLAttributes<HTMLElement>, "children"> {
+export interface SharedLayoutBgProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  "children"
+> {
   children: ReactNode;
   /** Semantic container used for the children. */
   as?: "div" | "ul";
@@ -61,11 +63,11 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
       inset = 20,
       ...props
     },
-    forwardedRef,
+    forwardedRef
   ) {
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const uid = useId();
-  const reduce = useReducedMotion();
+    const [activeId, setActiveId] = useState<string | null>(null);
+    const uid = useId();
+    const reduce = useReducedMotion();
 
     const renderedChildren = Children.toArray(children)
       .filter(isValidElement)
@@ -97,17 +99,16 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
                   custom={activeId !== null}
                   className={cn(
                     "pointer-events-none absolute inset-y-0",
-                    pillContainerClassName,
+                    pillContainerClassName
                   )}
-                  style={{ left: -inset, right: -inset }}
-                >
+                  style={{ left: -inset, right: -inset }}>
                   {activeId === childKey ? (
                     <motion.div
                       layoutId={`shared-bg-${uid}`}
                       transition={reduce ? { duration: 0 } : SPRING_LAYOUT}
                       className={cn(
                         "pointer-events-none h-full w-full rounded-2xl bg-primary/[0.06]",
-                        pillClassName,
+                        pillClassName
                       )}
                     />
                   ) : null}
@@ -115,7 +116,7 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
               ) : null}
             </AnimatePresence>
             <div className="relative z-10">{el.props.children}</div>
-          </>,
+          </>
         );
       });
 
@@ -132,8 +133,7 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
         ref={forwardedRef as Ref<HTMLUListElement>}
         layoutRoot
         onMouseLeave={handleMouseLeave}
-        className={cn("flex w-full flex-col", className)}
-      >
+        className={cn("flex w-full flex-col", className)}>
         {renderedChildren}
       </motion.ul>
     ) : (
@@ -142,10 +142,9 @@ export const SharedLayoutBg = forwardRef<HTMLElement, SharedLayoutBgProps>(
         ref={forwardedRef as Ref<HTMLDivElement>}
         layoutRoot
         onMouseLeave={handleMouseLeave}
-        className={cn("flex w-full flex-col", className)}
-      >
+        className={cn("flex w-full flex-col", className)}>
         {renderedChildren}
       </motion.div>
     );
-  },
+  }
 );
