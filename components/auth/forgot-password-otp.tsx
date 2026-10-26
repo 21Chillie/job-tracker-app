@@ -5,5 +5,10 @@ type Props = {
 };
 
 export function ForgotPasswordOtp({ email }: Props) {
-  return <OTPCard type="forget-password" email={email} />;
+  return (
+    <OTPCard
+      type="forget-password"
+      email={email}
+    />
+  );
 }
