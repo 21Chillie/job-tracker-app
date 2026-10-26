@@ -29,7 +29,9 @@ export default function TextAreaField({
   const isInvalid = state.meta.isTouched && state.meta.errors.length > 0;
 
   return (
-    <Field data-disabled={disabled} data-invalid={isInvalid}>
+    <Field
+      data-disabled={disabled}
+      data-invalid={isInvalid}>
       {label && (
         <FieldLabel htmlFor={name}>
           {label} {required && <span className="text-destructive">*</span>}
