@@ -43,7 +43,7 @@ export async function SidebarFooter({ className }: Props) {
 
                 <div className="grid flex-1 text-sm">
                   <span className="truncate font-medium">{session.name}</span>
-                  <span className="text-muted-foreground truncate text-xs">
+                  <span className="truncate text-xs text-muted-foreground">
                     {session.email}
                   </span>
                 </div>
@@ -55,8 +55,7 @@ export async function SidebarFooter({ className }: Props) {
           <DropdownMenuGroup>
             <DropdownMenuItem
               href="/dashboard/account"
-              className={"cursor-pointer"}
-            >
+              className={"cursor-pointer"}>
               <User className="text-muted-foreground" /> Account
             </DropdownMenuItem>
 
