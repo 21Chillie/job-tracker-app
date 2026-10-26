@@ -26,7 +26,7 @@ export function SidebarFooterSkeleton({
 
         <ChevronRight
           aria-hidden="true"
-          className="text-muted-foreground size-4 shrink-0 group-data-[state=collapsed]/sidebar:hidden"
+          className="size-4 shrink-0 text-muted-foreground group-data-[state=collapsed]/sidebar:hidden"
         />
       </div>
     </AnimatedSidebarFooter>
