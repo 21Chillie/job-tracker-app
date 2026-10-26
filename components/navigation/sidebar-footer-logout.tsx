@@ -24,14 +24,14 @@ export function SidebarFooterLogout({ className }: Props) {
       if (!res.success) {
         toast.error(res.statusText, {
           description: (
-            <span className="text-muted-foreground text-sm">{res.message}</span>
+            <span className="text-sm text-muted-foreground">{res.message}</span>
           ),
         });
       }
 
       toast.success(res.statusText, {
         description: (
-          <span className="text-muted-foreground text-sm">{res.message}</span>
+          <span className="text-sm text-muted-foreground">{res.message}</span>
         ),
       });
       router.push("/");
@@ -42,10 +42,12 @@ export function SidebarFooterLogout({ className }: Props) {
     <DropdownMenuItem
       isDisabled={isPending}
       onClick={handleLogout}
-      className={cn("cursor-pointer", className)}
-    >
+      className={cn("cursor-pointer", className)}>
       {isPending ? (
-        <Loader className="text-muted-foreground" variant="spinner" />
+        <Loader
+          className="text-muted-foreground"
+          variant="spinner"
+        />
       ) : (
         <LogOutIcon className="text-muted-foreground" />
       )}{" "}
