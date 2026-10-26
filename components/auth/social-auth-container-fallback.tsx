@@ -9,13 +9,26 @@ export default function SocialAuthContainerFallback({
   className?: string;
 }) {
   return (
-    <div className={className} aria-hidden="true">
-      <Button type="button" variant={"outline"} className="flex-1">
-        <Image src={GoogleIcon} width={16} height={16} alt="google icon" />{" "}
+    <div
+      className={className}
+      aria-hidden="true">
+      <Button
+        type="button"
+        variant={"outline"}
+        className="flex-1">
+        <Image
+          src={GoogleIcon}
+          width={16}
+          height={16}
+          alt="google icon"
+        />{" "}
         Continue with Google
       </Button>
 
-      <Button type="button" variant={"outline"} className="flex-1">
+      <Button
+        type="button"
+        variant={"outline"}
+        className="flex-1">
         <GithubIcon />
         Continue with Google
       </Button>
