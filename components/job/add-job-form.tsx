@@ -111,7 +111,10 @@ export default function AddJobForm() {
 
           <form.AppField name="dateApplied">
             {(field) => (
-              <field.DatePickerField label="Date Applied" required={true} />
+              <field.DatePickerField
+                label="Date Applied"
+                required={true}
+              />
             )}
           </form.AppField>
         </FieldContent>
@@ -133,11 +136,15 @@ export default function AddJobForm() {
 
       <div className="mt-6 flex justify-end gap-4">
         <form.AppForm>
-          <form.ButtonSubmit size="lg" loadingLabel="Submitting">
+          <form.ButtonSubmit
+            size="lg"
+            loadingLabel="Submitting">
             Submit
           </form.ButtonSubmit>
 
-          <form.ButtonReset size="lg" variant="ghost">
+          <form.ButtonReset
+            size="lg"
+            variant="ghost">
             Reset
           </form.ButtonReset>
         </form.AppForm>
