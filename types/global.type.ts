@@ -3,9 +3,21 @@ import { HTMLAttributeAnchorTarget } from "react";
 export type ButtonProps = {
   children: React.ReactNode;
   variant?:
-    "default" | "outline" | "ghost" | "secondary" | "destructive" | "link";
+    | "default"
+    | "outline"
+    | "ghost"
+    | "secondary"
+    | "destructive"
+    | "link";
   size?:
-    "default" | "sm" | "lg" | "icon" | "xs" | "icon-xs" | "icon-sm" | "icon-lg";
+    | "default"
+    | "sm"
+    | "lg"
+    | "icon"
+    | "xs"
+    | "icon-xs"
+    | "icon-sm"
+    | "icon-lg";
   className?: string;
 };
 
