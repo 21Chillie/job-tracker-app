@@ -21,7 +21,9 @@ export function QuickStatsSkeleton() {
 
         <div className="flex flex-col gap-3">
           {Array.from({ length: 6 }).map((_, index) => (
-            <div key={index} className="flex items-center gap-2">
+            <div
+              key={index}
+              className="flex items-center gap-2">
               <Skeleton className="h-5 w-22 shrink-0" />
               <Skeleton className="h-3 flex-1 rounded-4xl" />
               <Skeleton className="h-5 w-8 shrink-0" />
