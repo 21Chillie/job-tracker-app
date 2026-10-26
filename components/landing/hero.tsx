@@ -5,7 +5,7 @@ import { Button } from "../ui/button";
 
 export default function Hero() {
   return (
-    <section className="bg-card relative isolate overflow-hidden rounded-2xl px-6 pt-20 pb-32 text-center shadow-sm">
+    <section className="relative isolate overflow-hidden rounded-2xl bg-card px-6 pt-20 pb-32 text-center shadow-sm">
       {/* Grid pattern */}
       <div
         aria-hidden
@@ -32,15 +32,15 @@ export default function Hero() {
       />
 
       {/* Headline */}
-      <h1 className="text-foreground/90 mx-auto mt-12 max-w-4xl text-4xl tracking-tight text-pretty sm:text-6xl md:text-7xl">
+      <h1 className="mx-auto mt-12 max-w-4xl text-4xl tracking-tight text-pretty text-foreground/90 sm:text-6xl md:text-7xl">
         The simple way
-        <strong className="from-foreground/90 via-foreground/70 block bg-linear-to-r to-[color-mix(in_oklch,var(--primary)_85%,var(--foreground))] bg-clip-text font-medium text-transparent">
+        <strong className="block bg-linear-to-r from-foreground/90 via-foreground/70 to-[color-mix(in_oklch,var(--primary)_85%,var(--foreground))] bg-clip-text font-medium text-transparent">
           manage your applications
         </strong>
       </h1>
 
       {/* Subtext */}
-      <p className="text-muted-foreground mx-auto mt-6 max-w-md text-sm leading-relaxed text-pretty sm:text-base">
+      <p className="mx-auto mt-6 max-w-md text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
         Dashboard for job seekers to manage and track their job application
         process in one place.
       </p>
@@ -51,18 +51,15 @@ export default function Hero() {
           fallback={
             <Button
               size={"lg"}
-              className="bg-foreground! text-background! hover:bg-foreground/85! transition-colors"
-            >
+              className="bg-foreground! text-background! transition-colors hover:bg-foreground/85!">
               Get Started
             </Button>
-          }
-        >
+          }>
           <ButtonStarted
-            className="bg-foreground! text-background! hover:bg-foreground/85! transition-colors"
+            className="bg-foreground! text-background! transition-colors hover:bg-foreground/85!"
             size="lg"
             targetURL="/dashboard"
-            fallbackURL="/sign-up"
-          >
+            fallbackURL="/sign-up">
             Get started
           </ButtonStarted>
         </Suspense>
@@ -72,8 +69,7 @@ export default function Hero() {
           variant="ghost"
           size="lg"
           href="https://github.com/21Chillie/job-tracker-app"
-          target="_blank"
-        >
+          target="_blank">
           Documentation
         </ButtonLink>
       </div>
