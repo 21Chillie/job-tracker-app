@@ -30,8 +30,7 @@ export default function SocialAuthButton({
       isDisabled={isPending}
       className={className}
       variant={variant}
-      size={size}
-    >
+      size={size}>
       {isPending ? (
         <>
           <Spinner /> Redirecting to{" "}
