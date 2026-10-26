@@ -29,12 +29,13 @@ export default function InputPasswordField({
   const isInvalid = state.meta.isDirty && state.meta.errors.length > 0;
 
   return (
-    <Field data-disabled={disabled} data-invalid={isInvalid}>
+    <Field
+      data-disabled={disabled}
+      data-invalid={isInvalid}>
       {label && (
         <FieldLabel
           className="flex items-center justify-between text-xs"
-          htmlFor={name}
-        >
+          htmlFor={name}>
           <div>
             {label} {required && <span className="text-destructive">*</span>}
           </div>
@@ -66,8 +67,7 @@ export default function InputPasswordField({
           type="button"
           onClick={() => setShowPassword(!showPassword)}
           variant={"ghost"}
-          size={"icon"}
-        >
+          size={"icon"}>
           {showPassword ? <EyeOff /> : <Eye />}
         </Button>
       </InputGroup>
