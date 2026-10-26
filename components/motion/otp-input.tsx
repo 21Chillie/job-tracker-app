@@ -1,6 +1,8 @@
 "use client";
 // beui.dev/components/blocks/otp-input
 
+import { EASE_OUT } from "@/lib/ease";
+import { cn } from "@/lib/utils";
 import {
   AnimatePresence,
   animate,
@@ -8,8 +10,6 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
-import { EASE_OUT } from "@/lib/ease";
-import { cn } from "@/lib/utils";
 
 export type OTPStatus = "idle" | "error" | "success";
 
@@ -67,7 +67,7 @@ export function OTPInput({
   // Source of truth is a fixed-length array, so a cleared middle slot stays an
   // in-place hole instead of collapsing the digits after it to the left.
   const [slots, setSlots] = useState<string[]>(() =>
-    toSlots(controlled ? controlledValue : defaultValue, length),
+    toSlots(controlled ? controlledValue : defaultValue, length)
   );
   const [focused, setFocused] = useState(false);
   const [active, setActive] = useState(0);
@@ -186,7 +186,7 @@ export function OTPInput({
     animate(
       slotsRef.current,
       { x: [0, -5, 5, -3, 3, -1, 0] },
-      { duration: 0.45, ease: EASE_OUT },
+      { duration: 0.45, ease: EASE_OUT }
     );
   }, [status, reduce]);
 
@@ -203,8 +203,7 @@ export function OTPInput({
       {label ? (
         <label
           htmlFor={`${uid}-input`}
-          className="text-sm font-medium text-foreground"
-        >
+          className="text-sm font-medium text-foreground">
           {label}
         </label>
       ) : null}
@@ -219,8 +218,7 @@ export function OTPInput({
           const cap = firstEmpty === -1 ? length - 1 : firstEmpty;
           setActive(Math.min(slotFromClientX(e.clientX), cap));
           inputRef.current?.focus();
-        }}
-      >
+        }}>
         <input
           ref={inputRef}
           id={`${uid}-input`}
@@ -244,7 +242,9 @@ export function OTPInput({
           className="absolute inset-0 z-20 h-full w-full cursor-text bg-transparent text-transparent caret-transparent opacity-0 outline-none disabled:cursor-not-allowed"
         />
 
-        <div ref={slotsRef} className="flex items-center gap-2">
+        <div
+          ref={slotsRef}
+          className="flex items-center gap-2">
           {Array.from({ length }, (_, i) => {
             const char = slots[i] ?? "";
             const isActive = i === activeIndex;
@@ -264,10 +264,12 @@ export function OTPInput({
                         ? "border-border-strong text-foreground"
                         : "border-border text-muted-foreground",
                   // Active slot reads stronger; twMerge lets this win the border.
-                  isActive && !showSuccess && status !== "error" && "border-foreground",
-                  disabled && "opacity-50",
-                )}
-              >
+                  isActive &&
+                    !showSuccess &&
+                    status !== "error" &&
+                    "border-foreground",
+                  disabled && "opacity-50"
+                )}>
                 {/* Blinking caret marks the active slot — centered when empty,
                     trailing the digit when the slot is already filled. */}
                 {isActive && !showSuccess ? (
@@ -277,11 +279,15 @@ export function OTPInput({
                     transition={
                       reduce
                         ? undefined
-                        : { duration: 1, repeat: Number.POSITIVE_INFINITY, ease: "linear" }
+                        : {
+                            duration: 1,
+                            repeat: Number.POSITIVE_INFINITY,
+                            ease: "linear",
+                          }
                     }
                     className={cn(
                       "pointer-events-none absolute top-1/2 h-6 w-px -translate-y-1/2 bg-foreground",
-                      char ? "right-3" : "left-1/2 -translate-x-1/2",
+                      char ? "right-3" : "left-1/2 -translate-x-1/2"
                     )}
                   />
                 ) : null}
@@ -312,8 +318,7 @@ export function OTPInput({
                           ? { duration: 0 }
                           : { duration: 0.22, ease: EASE_OUT }
                       }
-                      className="absolute inset-0 grid place-items-center leading-none"
-                    >
+                      className="absolute inset-0 grid place-items-center leading-none">
                       {mask ? "•" : char}
                     </motion.span>
                   ) : null}
@@ -334,9 +339,8 @@ export function OTPInput({
                   ? { duration: 0 }
                   : { type: "spring", stiffness: 500, damping: 28 }
               }
-              className="pointer-events-none absolute -right-7 top-1/2 -translate-y-1/2 text-emerald-500"
-              aria-hidden
-            >
+              className="pointer-events-none absolute top-1/2 -right-7 -translate-y-1/2 text-emerald-500"
+              aria-hidden>
               <svg
                 width="20"
                 height="20"
@@ -345,8 +349,7 @@ export function OTPInput({
                 stroke="currentColor"
                 strokeWidth={3}
                 strokeLinecap="round"
-                strokeLinejoin="round"
-              >
+                strokeLinejoin="round">
                 <title>Verified</title>
                 <motion.path
                   d="M5 13l4 4L19 7"
@@ -373,9 +376,8 @@ export function OTPInput({
               ? "text-emerald-500"
               : status === "error"
                 ? "text-destructive"
-                : "text-muted-foreground",
-          )}
-        >
+                : "text-muted-foreground"
+          )}>
           {message}
         </p>
       ) : null}
