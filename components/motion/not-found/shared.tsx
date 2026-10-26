@@ -1,9 +1,9 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { SPRING_PRESS } from "@/lib/ease";
 import { useHoverCapable } from "@/lib/hooks/use-hover-capable";
 import { cn } from "@/lib/utils";
+import { motion, useReducedMotion } from "motion/react";
 
 export interface NotFoundProps {
   className?: string;
@@ -50,16 +50,14 @@ export function NotFoundActions({
     <div
       className={cn(
         "flex flex-wrap items-center justify-center gap-3",
-        className,
-      )}
-    >
+        className
+      )}>
       <motion.a
         href={homeHref}
         whileTap={whileTap}
         whileHover={whileHover}
         transition={SPRING_PRESS}
-        className="inline-flex h-11 select-none items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-      >
+        className="inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors select-none hover:bg-primary/90">
         {homeLabel}
       </motion.a>
       <motion.a
@@ -68,8 +66,7 @@ export function NotFoundActions({
         whileTap={whileTap}
         whileHover={whileHover}
         transition={SPRING_PRESS}
-        className="inline-flex h-11 select-none items-center justify-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-primary/5"
-      >
+        className="inline-flex h-11 items-center justify-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors select-none hover:bg-primary/5">
         {browseLabel}
       </motion.a>
     </div>
@@ -88,9 +85,8 @@ export function NotFoundStage({
     <div
       className={cn(
         "flex min-h-[420px] w-full flex-col items-center justify-center gap-8 px-4 text-center",
-        className,
-      )}
-    >
+        className
+      )}>
       {children}
     </div>
   );
