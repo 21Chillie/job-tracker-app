@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 export default function NotFoundPage() {
   return (
     <div className="relative flex min-h-screen w-screen flex-col p-2.5">
-      <Card className="bg-background grid flex-1 place-items-center p-6 ring-0!">
+      <Card className="grid flex-1 place-items-center bg-background p-6 ring-0!">
         <Card className="bg-card">
           <CardContent>
             <NotFoundGlitch
