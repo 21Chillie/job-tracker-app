@@ -43,6 +43,9 @@ export type AuthErrorStatusTextType =
 export type UserRoleType = User["role"];
 
 export type OTPEmailType =
-  "sign-in" | "email-verification" | "forget-password" | "change-email";
+  | "sign-in"
+  | "email-verification"
+  | "forget-password"
+  | "change-email";
 
 export type ForgotPasswordStep = "email" | "otp" | "input" | "complete";
