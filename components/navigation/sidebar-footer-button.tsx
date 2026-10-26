@@ -17,8 +17,7 @@ export default function SidebarFooterButton({ session }: Props) {
     <Button
       variant={"ghost"}
       type="button"
-      className="hover:bg-muted focus-visible:ring-ring flex min-h-11 w-full items-center gap-3 overflow-hidden rounded-xl p-1 text-left transition-colors outline-none focus-visible:ring-2"
-    >
+      className="flex min-h-11 w-full items-center gap-3 overflow-hidden rounded-xl p-1 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
       <Image
         className="rounded-full"
         src={session.image ?? avatarImageFallback}
@@ -28,16 +27,16 @@ export default function SidebarFooterButton({ session }: Props) {
       />
 
       <span className="min-w-0 flex-1 group-data-[state=collapsed]/sidebar:hidden">
-        <span className="text-foreground block truncate text-sm font-medium">
+        <span className="block truncate text-sm font-medium text-foreground">
           {session.name}
         </span>
-        <span className="text-muted-foreground block truncate text-xs">
+        <span className="block truncate text-xs text-muted-foreground">
           {session.email}
         </span>
       </span>
       <ChevronRight
         aria-hidden="true"
-        className="text-muted-foreground size-4 shrink-0 group-data-[state=collapsed]/sidebar:hidden"
+        className="size-4 shrink-0 text-muted-foreground group-data-[state=collapsed]/sidebar:hidden"
       />
     </Button>
   );
