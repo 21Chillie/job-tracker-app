@@ -1,6 +1,7 @@
+import { redirect } from "next/navigation";
+
 import OTPCard from "@/components/auth/otp-card";
 import { getEmailWithVerifiedStatus } from "@/services/user/user-data.server";
-import { redirect } from "next/navigation";
 
 export default async function VerifyEmailPage({
   searchParams,

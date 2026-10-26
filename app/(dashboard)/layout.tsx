@@ -1,5 +1,6 @@
-import Sidebar from "@/components/navigation/sidebar";
 import { Metadata } from "next";
+
+import Sidebar from "@/components/navigation/sidebar";
 
 type Props = {
   children: React.ReactNode;

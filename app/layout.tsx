@@ -1,8 +1,11 @@
-import { Toaster } from "@/components/ui/sonner";
-import { ThemeProvider } from "@wrksz/themes/next";
 import type { Metadata } from "next";
+
+import { ThemeProvider } from "@wrksz/themes/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ReactNode } from "react";
+
+import { Toaster } from "@/components/ui/sonner";
+
 import "./globals.css";
 
 const geistSans = Geist({
