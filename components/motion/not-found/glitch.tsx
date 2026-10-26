@@ -45,9 +45,9 @@ function Scramble({ text }: { text: string }) {
             .map((ch, i) =>
               i < settled || ch === " "
                 ? ch
-                : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+                : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
             )
-            .join(""),
+            .join("")
         );
       }
       if (now - start < SCRAMBLE_MS) {
@@ -75,18 +75,16 @@ export function NotFoundGlitch({
 }: NotFoundProps) {
   return (
     <NotFoundStage className={className}>
-      <div className="group relative select-none font-mono font-bold leading-none tracking-tighter text-foreground text-[clamp(5rem,18vw,11rem)]">
+      <div className="group relative font-mono text-[clamp(5rem,18vw,11rem)] leading-none font-bold tracking-tighter text-foreground select-none">
         {/* Chromatic ghost layers, nudged apart on hover. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 text-[#ff0040] opacity-0 mix-blend-screen transition-[transform,opacity] duration-150 ease-out group-hover:translate-x-[3px] group-hover:opacity-70 motion-reduce:hidden"
-        >
+          className="pointer-events-none absolute inset-0 text-[#ff0040] opacity-0 mix-blend-screen transition-[transform,opacity] duration-150 ease-out group-hover:translate-x-[3px] group-hover:opacity-70 motion-reduce:hidden">
           <Scramble text={code} />
         </span>
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 text-[#00e5ff] opacity-0 mix-blend-screen transition-[transform,opacity] duration-150 ease-out group-hover:translate-x-[-3px] group-hover:opacity-70 motion-reduce:hidden"
-        >
+          className="pointer-events-none absolute inset-0 text-[#00e5ff] opacity-0 mix-blend-screen transition-[transform,opacity] duration-150 ease-out group-hover:translate-x-[-3px] group-hover:opacity-70 motion-reduce:hidden">
           <Scramble text={code} />
         </span>
         <h1 className="relative">
