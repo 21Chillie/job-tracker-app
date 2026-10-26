@@ -5,6 +5,7 @@ import InputTextField from "@/components/form-input/input-text-field";
 import { fieldContext, formContext } from "@/lib/hooks/create-form.hook";
 import { emailSchema, type EmailSchemaType } from "@/lib/mail-checker";
 import { createFormHook, revalidateLogic } from "@tanstack/react-form-nextjs";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import z from "zod";
 
@@ -30,6 +31,7 @@ type ResetPasswordStep = "email" | "otp" | "reset";
 // TODO: finish this hooks
 export function usePasswordReset() {
   const [resetStep, setResetStep] = useState<ResetPasswordStep>("email");
+  const router = useRouter();
 
   const defaultValues: { email: EmailSchemaType } = { email: "" };
 
@@ -42,6 +44,8 @@ export function usePasswordReset() {
     },
     onSubmit: async ({ value }) => {
       console.log(value);
+      setResetStep("otp");
+      router.push(`/reset-password?email=${value.email}`);
     },
   });
 
