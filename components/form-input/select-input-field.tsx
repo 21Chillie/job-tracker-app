@@ -36,9 +36,13 @@ export default function SelectInputField({
   const isInvalid = state.meta.isDirty && state.meta.errors.length > 0;
 
   return (
-    <Field data-disabled={disabled} data-invalid={isInvalid}>
+    <Field
+      data-disabled={disabled}
+      data-invalid={isInvalid}>
       {label && (
-        <FieldLabel htmlFor={name} className="text-xs capitalize">
+        <FieldLabel
+          htmlFor={name}
+          className="text-xs capitalize">
           {label} {required && <span className="text-destructive">*</span>}
         </FieldLabel>
       )}
@@ -49,8 +53,7 @@ export default function SelectInputField({
         value={state.value as string | undefined}
         isInvalid={isInvalid}
         placeholder={placeholder}
-        onChange={(value) => handleChange(value as string)}
-      >
+        onChange={(value) => handleChange(value as string)}>
         <SelectTrigger>
           <SelectValue />
         </SelectTrigger>
@@ -61,8 +64,7 @@ export default function SelectInputField({
               <SelectItem
                 className={"cursor-pointer"}
                 key={`${item.value}`}
-                id={item.value}
-              >
+                id={item.value}>
                 {capitalizeString(item.label)}
               </SelectItem>
             ))}
