@@ -4,23 +4,7 @@ export default defineConfig({
   staged: {
     "*": "vp check --fix",
   },
-  fmt: {
-    printWidth: 80,
-    tabWidth: 2,
-    tabs: false,
-    semicolons: true,
-    trailingComma: "es5",
-    bracketSpacing: true,
-    bracketSameLine: true,
-    arrowParens: "always",
-    singleAttributePerLine: true,
-    sortTailwindcss: {
-      stylesheet: "./app/globals.css",
-      functions: ["clsx", "cn"],
-      preserveWhitespace: true,
-      preserveDuplicates: true,
-    },
-  },
+  fmt: {},
   lint: {
     plugins: ["oxc", "typescript", "unicorn", "nextjs"],
     categories: {
