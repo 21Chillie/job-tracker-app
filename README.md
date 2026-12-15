@@ -15,6 +15,15 @@ Job tracking management app for managing job status.
 - Authentication & email verification via [Better Auth](https://bettern-auth.com) (credential + Google/GitHub OAuth).
 - Postgres database via [Prisma ORM](https://www.prisma.io).
 
+## Sneak Peek
+
+UI revamp in progress (v2). Screenshots:
+
+| Mode  | Screenshot                                                      |
+| ----- | --------------------------------------------------------------- |
+| Dark  | ![Dashboard dark](docs/images/job-tracker-dashboard-dark.png)   |
+| Light | ![Dashboard light](docs/images/job-tracker-dashboard-light.png) |
+
 ## Getting started
 
 ```bash
