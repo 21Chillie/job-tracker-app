@@ -1,10 +1,10 @@
 "use server";
 
-import OTPEmailTemplate from "@/emails/otp-email-template";
 import getResend from "@/lib/email";
 import { OTPEmailType } from "@/types/auth.type";
 import { subjectMap } from "@/utils/auth-helper";
 import { randomUUIDv7 } from "crypto";
+import OTPEmailTemplate from "../../../emails/otp-email-template";
 
 // This function sends an OTP email to the specified address using the Resend API.
 // If the RESEND_API_KEY key is not set, the function does nothing.
